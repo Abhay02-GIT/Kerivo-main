@@ -188,7 +188,7 @@ const FRESHWORKS_LOGO = "https://dam.freshworks.com/asset/4a736cb7-c1d8-4fba-8e1
 
 export const INTEGRATIONS = {
   eyebrow: "Integrations",
-  heading: "Plugs into the tools you already run.",
+  heading: "Multiple Integration, Endless possibilities with Kerivo AI",
   sub: "Every call ends as a record in your own systems. HubSpot is live today — Salesforce, Microsoft Dynamics and other CRMs connect through the same layer, so you never change tools to add a voice agent.",
   // Items with a `logo` render as a brand logo (name shown on hover / to screen readers).
   // `wide: true` marks wordmark logos, which are drawn a little shorter than square marks.

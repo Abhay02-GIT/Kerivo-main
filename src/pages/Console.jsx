@@ -4,6 +4,8 @@ import CallConsole from "../components/CallConsole";
 import MenuPanel from "../components/MenuPanel";
 import TranscriptPanel from "../components/TranscriptPanel";
 import { useIntro } from "../hooks/useMotion";
+import { useAuth } from "../auth/AuthProvider";
+import "../styles/auth.css";
 import "../styles/console.css";
 
 export default function Console() {
@@ -23,6 +25,7 @@ export default function Console() {
     toggleMic,
   } = useVoiceAgent();
 
+  const { user, signOut } = useAuth();
   const ref = useRef(null);
   useIntro(ref, (tl) => {
     tl.from(".console__intro > *", { y: 20, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.07 }, 0)
@@ -46,6 +49,21 @@ export default function Console() {
         <p className="console__sub">
           Kelly is our live demo agent, set up for a hotel. Your own agent carries your business's name, voice and knowledge.
         </p>
+        {user && (
+          <p className="auth-strip">
+            Signed in as <strong>{user.email}</strong> ·
+            <button
+              type="button"
+              className="auth-link"
+              onClick={() => {
+                disconnect();
+                signOut();
+              }}
+            >
+              Sign out
+            </button>
+          </p>
+        )}
       </div>
 
       <div className="shell console__grid">

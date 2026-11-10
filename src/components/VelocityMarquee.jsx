@@ -49,9 +49,9 @@ export default function VelocityMarquee({ label, items }) {
       return (
         <Fragment key={`${copy}-${name}`}>
           {Icon ? (
-            <span className="vmarquee__icon" style={{ "--tile": color }} title={name}>
+            <span className="vmarquee__icon" style={{ "--tile": color }}>
               <Icon size={34} strokeWidth={1.6} aria-hidden="true" />
-              <span className="sr-only">{name}</span>
+              <span className="vmarquee__caption">{name}</span>
             </span>
           ) : (
             <span className="vmarquee__item">{name}</span>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Room, RoomEvent, Track } from "livekit-client";
 import { TOKEN_ENDPOINT } from "../lib/config";
+import { authHeader } from "../lib/firebase";
 import { createLevelMeter } from "../lib/audioLevel";
 
 // call = "idle" | "connecting" | "connected" | "error"
@@ -129,7 +130,8 @@ export function useVoiceAgent() {
       const tokenUrl = trimmed
         ? `${TOKEN_ENDPOINT}?phone=${encodeURIComponent(trimmed)}`
         : TOKEN_ENDPOINT;
-      const resp = await fetch(tokenUrl);
+      // The backend only hands out a call ticket to a signed-in, approved user.
+      const resp = await fetch(tokenUrl, { headers: await authHeader(), cache: "no-store" });
       if (!resp.ok) {
         let detail = `Token request failed (${resp.status})`;
         try {
