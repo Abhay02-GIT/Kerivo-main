@@ -34,12 +34,10 @@ import {
 } from "lucide-react";
 
 export const HERO = {
-  eyebrow: "Kerivo for every industry · live 24/7",
   lead:
     "One phone number, one AI colleague. It answers every call on the first ring — in the caller's own language — and does the work behind the conversation: bookings, orders, tickets and follow-ups, logged straight into your CRM.",
   primary: { to: "/console", label: "Try the live demo" },
   secondary: { to: "/walkthrough", label: "Watch a call" },
-  trust: "Answering now · speaks 11 languages",
   status: ["Built by GIT Software Technologies", "Phone lines & the web — one agent", "Scroll to explore"],
   scenarios: [
     {
@@ -110,7 +108,7 @@ export const NIGHT_SHIFT = {
 
 export const FLOW = {
   eyebrow: "How it works",
-  heading: "From their voice to done, in three steps.",
+  heading: "From their voice to done, in *three steps.*",
   steps: [
     {
       label: "Speak",
@@ -155,7 +153,7 @@ export const INSIDE_CALL = {
 
 export const USE_CASES = {
   eyebrow: "Industries & use cases",
-  heading: "One voice agent. Every industry.",
+  heading: "One voice agent. *Every industry.*",
   sub: "Train it on your scripts, your tone, your services. Put it on your main line, a department number or your website — inbound or outbound.",
   groups: [
     {
@@ -188,7 +186,7 @@ const FRESHWORKS_LOGO = "https://dam.freshworks.com/asset/4a736cb7-c1d8-4fba-8e1
 
 export const INTEGRATIONS = {
   eyebrow: "Integrations",
-  heading: "Multiple Integration, Endless possibilities with Kerivo AI",
+  heading: "Multiple *Integration*, Endless possibilities with *Kerivo AI*",
   sub: "Every call ends as a record in your own systems. HubSpot is live today — Salesforce, Microsoft Dynamics and other CRMs connect through the same layer, so you never change tools to add a voice agent.",
   // Items with a `logo` render as a brand logo (name shown on hover / to screen readers).
   // `wide: true` marks wordmark logos, which are drawn a little shorter than square marks.
@@ -249,7 +247,7 @@ export const INTEGRATIONS = {
 
 export const GO_LIVE = {
   eyebrow: "Going live",
-  heading: "From your details to a live line in four steps.",
+  heading: "From your details to a *live line* in four steps.",
   steps: [
     { num: "01", title: "Discover", body: "Your services, prices, policies and the questions callers ask." },
     { num: "02", title: "Configure", body: "Teams, agent names, voices, manager numbers and opening hours." },

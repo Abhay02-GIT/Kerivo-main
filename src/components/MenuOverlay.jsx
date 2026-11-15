@@ -65,7 +65,7 @@ export default function MenuOverlay({ open, onClose, returnFocusTo, time }) {
         <div className="menu__glow" aria-hidden="true" />
         <div className="shell menu__top">
           <TLink to="/" className="brand" onClick={onClose} aria-label={`${BRAND.product} — home`}>
-            <img className="brand__logo" src={BRAND.logo} alt={BRAND.name} width="203" height="63" />
+            <img className="brand__logo" src={BRAND.logo} alt={BRAND.product} width="1112" height="240" />
           </TLink>
           <button className="menu-btn" onClick={onClose}>
             <X size={14} strokeWidth={2.4} aria-hidden="true" />

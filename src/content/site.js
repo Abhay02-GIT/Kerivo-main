@@ -5,8 +5,13 @@ export const BRAND = {
   product: "Kerivo",
   company: "GIT Software Technologies",
   agent: "Kelly",
-  logo: `${import.meta.env.BASE_URL}images/logo.png`,
-  mark: `${import.meta.env.BASE_URL}images/logo-mark.png`,
+  // Kerivo product logo (transparent): dark text for light backgrounds,
+  // light text for dark ones (the console header).
+  logo: `${import.meta.env.BASE_URL}images/kerivo-logo.png`,
+  logoLight: `${import.meta.env.BASE_URL}images/kerivo-logo-light.png`,
+  mark: `${import.meta.env.BASE_URL}images/kerivo-mark.png`,
+  // GIT Software Technologies company logo, kept in the footer.
+  companyLogo: `${import.meta.env.BASE_URL}images/logo.png`,
 };
 
 

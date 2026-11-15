@@ -4,7 +4,7 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, reducedMotion } from "../../li
 import { useIntro } from "../../hooks/useMotion";
 import { HERO } from "../../content/home";
 import Globe from "../../components/Globe";
-import { Eyebrow, Pill } from "../../components/ui";
+import { Pill } from "../../components/ui";
 import { useLenis } from "../../components/SmoothScroll";
 
 const BARS = 26;
@@ -100,9 +100,8 @@ export default function Hero() {
     const loop = buildCallLoop(ref.current.querySelector(".hero__calls"));
 
     tl.from(".hero__globe", { scale: 0.8, opacity: 0, duration: 2.2, ease: "expo.out" }, 0)
-      .from(".hero__eyebrow", { y: 16, opacity: 0, duration: 0.9, ease: "expo.out" }, 0.1)
       .from(split.lines, { yPercent: 115, duration: 1.3, ease: "expo.out", stagger: 0.1 }, 0.14)
-      .from([".hero__lead", ".hero__ctas", ".hero__trust"], { y: 26, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08 }, 0.5)
+      .from([".hero__lead", ".hero__ctas"], { y: 26, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08 }, 0.5)
       .from(".hero-call", { y: 50, rotateX: 12, opacity: 0, duration: 1.3, ease: "expo.out", stagger: 0.16, transformPerspective: 900 }, 0.55)
       .from(".hero__status > *", { y: 12, opacity: 0, duration: 0.8, ease: "expo.out", stagger: 0.06 }, 0.9)
       .from(".hero__watermark", { yPercent: 35, opacity: 0, duration: 2, ease: "expo.out" }, 0.2)
@@ -173,14 +172,11 @@ export default function Hero() {
       <div className="hero__scrim" aria-hidden="true" />
 
       <div className="hero__watermark-wrap" aria-hidden="true">
-        <div className="hero__watermark">VOICE</div>
+        <div className="hero__watermark">KERIVO</div>
       </div>
 
       <div className="shell hero__grid">
         <div className="hero__content">
-          <Eyebrow accent="emerald" className="hero__eyebrow" data-intro>
-            {HERO.eyebrow}
-          </Eyebrow>
           <h1 id="hero-title" className="t-display hero__title" data-intro>
             The voice agent
             <br />
@@ -195,10 +191,6 @@ export default function Hero() {
               {HERO.secondary.label}
             </Pill>
           </div>
-          <p className="hero__trust" data-intro>
-            <span className="live-dot" aria-hidden="true" />
-            {HERO.trust}
-          </p>
         </div>
 
         <div className="hero__calls-wrap">

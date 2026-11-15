@@ -61,7 +61,7 @@ export default function Loader() {
     <div className="loader" ref={root} aria-hidden="true">
       <div className="loader__content">
         <div className="loader__brand">
-          <img src={BRAND.logo} alt={BRAND.name} width="203" height="63" />
+          <img src={BRAND.logo} alt={BRAND.product} width="1112" height="240" />
         </div>
         <p className="loader__tag">The voice agent that never sleeps.</p>
       </div>

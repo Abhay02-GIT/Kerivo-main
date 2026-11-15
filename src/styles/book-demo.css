@@ -35,7 +35,7 @@
   max-width: 46rem;
   margin-inline: auto;
 }
-.bd__head em { font-style: normal; color: var(--violet); }
+.bd__head em { color: var(--violet); }
 
 .bd__retry {
   display: inline-flex;

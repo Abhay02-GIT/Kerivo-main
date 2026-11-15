@@ -3,11 +3,13 @@ import { Mic } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP, reducedMotion } from "../../lib/gsap";
 import { TEASER } from "../../content/home";
 import { Eyebrow, Pill, SplitHeading } from "../../components/ui";
+import VoiceOrb from "../../components/VoiceOrb";
 
 const RING = 56;
 
 export default function ConsoleTeaser() {
   const ref = useRef(null);
+  const level = useRef(0.12);
 
   useGSAP(
     () => {
@@ -29,7 +31,7 @@ export default function ConsoleTeaser() {
         }
       );
       const pulse = gsap.to(".teaser__core", {
-        scale: 1.06,
+        scale: 1.03,
         duration: 1.4,
         ease: "sine.inOut",
         yoyo: true,
@@ -41,6 +43,24 @@ export default function ConsoleTeaser() {
         timer.textContent = `00:${String(seconds % 60).padStart(2, "0")}`;
         clock.restart(true);
       }).pause();
+      // Fake a speech cadence for the orb: short bursts with the odd breath.
+      let lively = false;
+      let speech = null;
+      const talk = () => {
+        const pause = !lively && Math.random() < 0.18;
+        gsap.to(level, {
+          current: pause ? 0.05 : gsap.utils.random(lively ? 0.5 : 0.15, lively ? 1 : 0.85),
+          duration: 0.26,
+          ease: "sine.inOut",
+          overwrite: true,
+        });
+        speech = gsap.delayedCall(pause ? 0.6 : 0.28, talk);
+      };
+      const hush = () => {
+        speech?.kill();
+        speech = null;
+        gsap.to(level, { current: 0.12, duration: 0.5, overwrite: true });
+      };
 
       ScrollTrigger.create({
         trigger: ref.current,
@@ -50,12 +70,20 @@ export default function ConsoleTeaser() {
           const on = self.isActive;
           [wave, pulse].forEach((a) => (on ? a.play() : a.pause()));
           on ? clock.restart(true) : clock.pause();
+          if (!on) hush();
+          else if (!speech) talk();
         },
       });
 
       const visual = q(".teaser__visual")[0];
-      const fast = () => gsap.to(wave, { timeScale: 2.4, duration: 0.5 });
-      const calm = () => gsap.to(wave, { timeScale: 1, duration: 0.8 });
+      const fast = () => {
+        lively = true;
+        gsap.to(wave, { timeScale: 2.4, duration: 0.5 });
+      };
+      const calm = () => {
+        lively = false;
+        gsap.to(wave, { timeScale: 1, duration: 0.8 });
+      };
       visual.addEventListener("pointerenter", fast);
       visual.addEventListener("pointerleave", calm);
 
@@ -69,6 +97,8 @@ export default function ConsoleTeaser() {
       });
 
       return () => {
+        speech?.kill();
+        gsap.killTweensOf(level);
         visual.removeEventListener("pointerenter", fast);
         visual.removeEventListener("pointerleave", calm);
       };
@@ -102,6 +132,7 @@ export default function ConsoleTeaser() {
                 ))}
               </div>
               <div className="teaser__core">
+                <VoiceOrb className="teaser__blob" levelRef={level} />
                 <Mic strokeWidth={2} />
               </div>
             </div>

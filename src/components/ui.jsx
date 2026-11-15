@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { gsap, SplitText, useGSAP, reducedMotion } from "../lib/gsap";
 import { useIntro, useMagnetic } from "../hooks/useMotion";
 import { TLink } from "./Transition";
+import HalftoneField from "./HalftoneField";
 
 /**
  * Pill button — the lumora pill with a circular arrow badge that swaps its
@@ -90,6 +91,23 @@ export function Eyebrow({ accent, pill = true, className = "", children, ...rest
 }
 
 /**
+ * Text with *starred* words turned into the coloured italic accent
+ * (Instrument Serif + the brand gradient), e.g. "One voice agent. *Every industry.*"
+ */
+export function accentText(text) {
+  if (typeof text !== "string" || !text.includes("*")) return text;
+  return text.split(/(\*[^*]+\*)/g).map((part, i) =>
+    part.startsWith("*") && part.endsWith("*") && part.length > 2 ? (
+      <span className="grad-text" key={i}>
+        {part.slice(1, -1)}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
+/**
  * Heading that rises line by line out of clipped masks when scrolled into
  * view. SplitText measures the real rendered lines and re-splits on resize or
  * font load, replaying the tween at its saved progress so finished headings
@@ -123,7 +141,7 @@ export function SplitHeading({ as: Tag = "h2", className = "t-h2", start = "top 
 
   return (
     <Tag ref={ref} className={className} {...rest}>
-      {children}
+      {accentText(children)}
     </Tag>
   );
 }
@@ -162,7 +180,7 @@ export function PageHero({ eyebrow, accent = "violet", title, lead, primary, sec
     <section className="phero" ref={ref} style={glow ? { "--phero-accent": glow } : undefined}>
       <div className="phero__bg" aria-hidden="true">
         <div className="phero__glow" />
-        <div className="phero__grid" />
+        <HalftoneField className="phero__dots" />
         <div className="grain" />
       </div>
       <div className="shell phero__inner">

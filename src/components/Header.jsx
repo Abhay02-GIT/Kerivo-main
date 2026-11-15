@@ -79,7 +79,7 @@ export default function Header({ variant = "default" }) {
         </a>
         <div className="shell header__inner">
           <TLink to="/" className="brand" aria-label={`${BRAND.product} — home`}>
-            <img className="brand__logo" src={BRAND.logo} alt={BRAND.name} width="203" height="63" />
+            <img className="brand__logo" src={isConsole ? BRAND.logoLight : BRAND.logo} alt={BRAND.product} width="1112" height="240" />
           </TLink>
 
           {!isConsole && (

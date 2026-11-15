@@ -186,23 +186,20 @@
   position: relative;
   display: grid;
   place-items: center;
-  overflow: hidden;
   width: 50%;
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    color-mix(in oklab, var(--state-color) 55%, white),
-    var(--state-color) 52%,
-    color-mix(in oklab, var(--state-color) 35%, black) 100%
-  );
-  box-shadow: 0 0 80px color-mix(in oklab, var(--state-color) 45%, transparent), inset 0 -12px 30px rgba(0, 0, 0, 0.35);
 }
-.core__sheen {
+/* The orb is drawn by <VoiceOrb> in the state colour, bleeding past the core. */
+.core__orb {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(60% 40% at 30% 20%, rgba(var(--w), 0.45), transparent 70%);
-  mix-blend-mode: soft-light;
+  left: 50%;
+  top: 50%;
+  width: 145%;
+  height: 145%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  color: var(--state-color);
+  pointer-events: none;
 }
 .core__icon {
   position: relative;

@@ -181,6 +181,7 @@
   color: var(--fg-2);
 }
 .eyebrow::before {
+  display: none; /* no dot in front of the label */
   content: "";
   width: 0.375rem;
   height: 0.375rem;
@@ -201,6 +202,7 @@
 .eyebrow[data-accent="amber"] { --eyebrow-dot: var(--amber); }
 
 .live-dot {
+  display: none; /* "live" labels show without the dot */
   position: relative;
   width: 0.5rem;
   height: 0.5rem;
@@ -264,6 +266,70 @@
   transition: background-color 0.45s var(--ease-out), border-color 0.45s var(--ease-out),
     backdrop-filter 0.45s var(--ease-out);
 }
+/* Header type: the same monospace capitals as the hero status line. */
+.header .nav__link,
+.header .menu-btn,
+.header .header__cta,
+.header .back-link,
+.header .clock {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.header .nav__link,
+.header .header__cta {
+  font-size: 0.78rem;
+}
+
+/* Glass controls: frosted so they stay readable over the rotating globe,
+   and a little clearer and lifted on hover. */
+.header .nav,
+.header .clock,
+.header .menu-btn,
+.header .back-link {
+  background: rgba(var(--bg-rgb), 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 8px 24px -14px rgba(28, 35, 51, 0.35);
+  transition: background-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out),
+    border-color 0.35s, transform 0.35s var(--ease-out);
+}
+.header .back-link {
+  height: 2.5rem;
+  padding: 0 0.95rem;
+  border-radius: var(--r-pill);
+  font-size: 0.75rem;
+}
+.header[data-variant="console"] .menu-btn,
+.header[data-variant="console"] .back-link {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px -14px rgba(0, 0, 0, 0.5);
+}
+@media (hover: hover) {
+  .header .nav:hover,
+  .header .clock:hover,
+  .header .menu-btn:hover,
+  .header .back-link:hover {
+    background: rgba(var(--bg-rgb), 0.8);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      0 14px 32px -16px rgba(28, 35, 51, 0.45);
+    transform: translateY(-1px);
+  }
+}
+/* The moving highlight behind the hovered link becomes a glass chip too. */
+.header .nav__pill {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px -6px rgba(28, 35, 51, 0.3);
+}
+.header .nav__link {
+  color: var(--fg-2);
+}
+
 .header.is-solid,
 .header[data-variant="console"] {
   background: rgba(var(--bg-rgb), 0.84);
@@ -290,8 +356,12 @@
 }
 .brand__logo {
   display: block;
-  height: 2.6rem;
+  height: 2.5rem;
   width: auto;
+}
+/* The GIT Software Technologies logo (footer) keeps its white card. */
+.brand__logo--company {
+  height: 2.6rem;
   border-radius: 0.6rem;
   box-shadow: 0 0 0 1px var(--line-2), 0 8px 24px -10px rgba(28, 35, 51, 0.3);
 }
@@ -588,9 +658,8 @@
   letter-spacing: -0.02em;
 }
 .loader__brand img {
-  height: 4rem;
+  height: 3.75rem;
   width: auto;
-  border-radius: 0.75rem;
 }
 .loader__tag {
   font-size: 0.9375rem;
@@ -726,6 +795,16 @@
   background: radial-gradient(closest-side, rgba(224, 113, 47, 0.18), transparent);
   pointer-events: none;
   z-index: -1;
+}
+.footer__dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 85% 0%, #000, transparent 70%);
+  mask-image: radial-gradient(ellipse 80% 70% at 85% 0%, #000, transparent 70%);
 }
 .footer__cta {
   display: flex;
@@ -997,15 +1076,14 @@
   background: radial-gradient(closest-side, var(--phero-accent, rgba(224, 113, 47, 0.28)), transparent);
   filter: blur(10px);
 }
-.phero__grid {
+.phero__dots {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 5rem 5rem;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 20%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 20%, transparent 75%);
-  opacity: 0.55;
 }
 .phero__inner {
   position: relative;

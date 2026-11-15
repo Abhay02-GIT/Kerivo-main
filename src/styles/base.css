@@ -34,8 +34,8 @@
   --teal-deep: #17594f;
   --grad: linear-gradient(100deg, #e0712f 0%, #e0712f 55%, #c2407a 100%);
 
-  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Georgia", serif;
+  --font: "Georgia", serif;
   --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
 
   --r-pill: 999px;
@@ -351,4 +351,21 @@ body {
   --emerald: #5ccbbb;
   color: var(--fg);
   color-scheme: dark;
+}
+
+/* ---- Headings: Manrope Extrabold for the dark text, Instrument Serif
+   Italic for the coloured words inside a heading. Headings only: body text,
+   buttons and labels keep their own fonts. `html` makes this win over the
+   per-section heading styles. ---- */
+html :is(h1, h2, h3, h4, .t-display, .t-h1, .t-h2, .t-h3) {
+  font-family: "Manrope", "Georgia", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+html :is(h1, h2, h3, h4, .t-display, .t-h1, .t-h2, .t-h3) :is(em, .grad-text) {
+  font-family: "Instrument Serif", "Georgia", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  padding-right: 0.06em; /* room for the italic's last letter */
 }

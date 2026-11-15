@@ -5,6 +5,7 @@ import { useReveal } from "../hooks/useMotion";
 import { ACHIEVEMENTS, BRAND, CONTACT, FOOTER } from "../content/site";
 import { TLink } from "./Transition";
 import { Pill, SplitHeading } from "./ui";
+import HalftoneField from "./HalftoneField";
 
 const YEAR = new Date().getFullYear();
 
@@ -111,6 +112,7 @@ function FullFooter() {
   return (
     <footer className="footer" ref={ref}>
       <div className="footer__glow" aria-hidden="true" />
+      <HalftoneField className="footer__dots" alpha={0.09} interactive={false} />
       <div className="shell">
         <div className="footer__cta">
           <SplitHeading className="t-h1">{FOOTER.heading}</SplitHeading>
@@ -130,7 +132,7 @@ function FullFooter() {
         <div className="footer__grid">
           <div data-reveal>
             <TLink to="/" className="brand">
-              <img className="brand__logo" src={BRAND.logo} alt={BRAND.name} width="203" height="63" />
+              <img className="brand__logo brand__logo--company" src={BRAND.companyLogo} alt={BRAND.company} width="203" height="63" />
             </TLink>
             <p className="footer__tagline">
               {BRAND.product} from {BRAND.company} — one agent for every call, in any industry, day or night.
@@ -186,7 +188,7 @@ function FullFooter() {
         </div>
       </div>
       <div className="footer__watermark" aria-hidden="true">
-        GIT VOICE
+        KERIVO
       </div>
     </footer>
   );

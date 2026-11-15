@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { AudioLines, CircleAlert, Mic, MicOff } from "lucide-react";
 import { gsap, reducedMotion } from "../lib/gsap";
 import BarRing from "./BarRing";
+import VoiceOrb from "./VoiceOrb";
 
 /**
  * The call orb. Colour follows the call state (violet idle, amber while
@@ -34,7 +35,7 @@ export default function VoiceCore({ state, isLive, micMuted, level = 0 }) {
   }, []);
 
   useEffect(() => {
-    scaleTo.current?.(speaking ? 1 + Math.min(level, 1) * 0.12 : 1);
+    scaleTo.current?.(speaking ? 1 + Math.min(level, 1) * 0.05 : 1);
   }, [level, speaking]);
 
   const badgeState = micMuted ? "muted" : state === "user-speaking" ? "user" : "idle";
@@ -48,7 +49,7 @@ export default function VoiceCore({ state, isLive, micMuted, level = 0 }) {
       </div>
       <BarRing level={level} active={speaking} tone={tone} />
       <div className="core" ref={coreRef}>
-        <span className="core__sheen" aria-hidden="true" />
+        <VoiceOrb className="core__orb" level={speaking ? level : 0} />
         <span className="core__icon">{state === "error" ? <CircleAlert strokeWidth={2} /> : <AudioLines strokeWidth={2} />}</span>
       </div>
       <div className="mic-badge" data-visible={isLive ? "true" : "false"} data-state={badgeState}>
